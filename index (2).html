@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наше маленькое тогда</title>
+    <style>
+        /* ПОДКЛЮЧЕНИЕ ТВОИХ ШРИФТОВ */
+        @font-face {
+            font-family: 'Bukhari Script';
+            src: url('fonts/bukhari-script.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Nickainley';
+            src: url('fonts/nickainley.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* ОСНОВНОЙ СТИЛЬ */
+        body {
+            /* Слой 1: Цвет бумаги */
+            background-color: #eaddcf;
+            
+            /* Слой 2 & 3: Наложение текстур (Волокна + Зернистость) */
+            background-image: 
+                url('https://www.transparenttextures.com/patterns/paper-fibers.png'),
+                url('https://www.transparenttextures.com/patterns/stardust.png');
+            background-attachment: fixed;
+            
+            color: #3a3532;
+            font-family: 'EB Garamond', serif; 
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ВИНИЕТКА (Глубокое затемнение по краям) */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.25) 100%);
+            pointer-events: none;
+            z-index: 5; /* Поверх фона, но под контентом */
+        }
+
+        /* ДЕКОРАТИВНЫЕ КРАЯ (Эффект старого кадра) */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(44, 40, 37, 0.1) 0%, transparent 15%, transparent 85%, rgba(44, 40, 37, 0.1) 100%);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10; /* Контент должен быть выше виньетки и краев */
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 25px;
+            text-align: center;
+        }
+
+        /* ЗАГОЛОВОК */
+        h1 {
+            font-family: 'Bukhari Script', cursive;
+            font-size: 4.5rem; 
+            font-weight: normal;
+            color: #4a443f;
+            margin-bottom: 60px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+        }
+
+        /* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+        section {
+            margin-bottom: 80px;
+            opacity: 0; 
+            transform: translateY(30px);
+            transition: all 1.5s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ФОТОГРАФИИ (Polaroid) */
+        .photo-frame {
+            background: #ffffff;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            margin: 35px auto;
+            max-width: 85%;
+            transform: rotate(-1.5deg);
+        }
+
+        .photo-frame:nth-child(even) {
+            transform: rotate(1.5deg);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(15%) contrast(95%) brightness(95%);
+        }
+
+        /* ВИДЕО */
+        video {
+            width: 100%;
+            border-radius: 2px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* КНОПКА */
+        .download-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 25px;
+            color: #ffffff;
+            background-color: #7d6e5f;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.4s;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-btn:hover {
+            background-color: #5a4e42;
+            transform: scale(1.05);
+        }
+
+        /* ФИНАЛЬНАЯ ФРАЗА */
+        footer {
+            margin-top: 100px;
+            font-family: 'Nickainley', cursive;
+            font-size: 2.5rem;
+            color: #4a443f;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="vignette"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="visible">Наше маленькое тогда</h1>
+        </header>
+
+        <!-- Секция с фото -->
+        <section class="content-section">
+            <div class="photo-frame">
+                <img src="photo1.jpg" alt="Воспоминание 1">
+            </div>
+            <div class="photo-frame">
+                <img src="photo2.jpg" alt="Воспоминание 2">
+            </div>
+        </section>
+
+        <!-- Секция с видео -->
+        <section class="content-section">
+            <video controls>
+                <source src="video.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            <br>
+            <a href="video.mp4" download class="download-btn">Скачать видео</a>
+        </section>
+
+        <!-- Финал -->
+        <footer class="content-section">
+            <p>Твоя финальная фраза...</p>
+        </footer>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Наблюдаем за всеми секциями
+        document.querySelectorAll('.content-section, h1').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
